@@ -4,6 +4,16 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.0 — 2026-12-08
+
+- Synced shared frontend `d12cc71`, adding read-only federated timeline tabs and per-post public sharing. Federation requires an upstream 2.7.0 server with administrator-enabled sources.
+- Android, npm metadata and the profile footer now report `2.7.0` (`versionCode 27000`).
+
+- 同步公共前端 `d12cc71`，新增只读跨服时间线标签页和按帖公开分享。跨服功能需要上游 2.7.0 服务端及管理员启用的来源。
+- Android、包元数据及个人信息页底部统一更新为 `2.7.0`（`versionCode 27000`）。
+
+---
+
 ## 2.6.8 — 2026-11-25
 
 - Standardized shared frontend controls and status indicators on Lucide, including the green check mark for mutual identity verification.
