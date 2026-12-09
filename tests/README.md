@@ -136,9 +136,9 @@ of protocol constants and user-supplied text.
 
 Use two compatible native clients to verify password setup/unlock, both directions of the handshake, profile refresh, focus/visibility refresh and changed-key rejection. Reopen profiles while verification is pending to confirm that challenges survive and retries are throttled. Test two group members without private verification, with the text-appearance password locked. Exercise leave/kick, offline reconnect, pending-key recovery and reading older group messages with the original appearance password. Check all eight languages, especially interpolated errors, verification prompts and the green badge's meaning.
 
-On upstream 2.7.0, repair a one-sided accepted friendship from the server admin dashboard. On two Android clients, send and accept an invitation, remove the friendship from a user profile, and check that both contact lists and pending requests refresh. Repeat with one client offline and check the refreshed friend list after reconnecting.
+On upstream 2.7.0 or later, repair a one-sided accepted friendship from the server admin dashboard. On two Android clients, send and accept an invitation, remove the friendship from a user profile, and check that both contact lists and pending requests refresh. Repeat with one client offline and check the refreshed friend list after reconnecting.
 
-The application and profile footer version is `2.7.0` (`versionCode 27000`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. Message signing does not end-to-end encrypt uploaded file bytes, and no upgrade can recreate previously lost keys.
+The application and profile footer version is `2.7.3` (`versionCode 27003`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. New group attachments are encrypted before upload. Existing attachments retain their original format, and upgrading cannot recover previously lost keys.
 
 On native clients, reopen user/group avatars, Moments, Timeline and private/group attachments and inspect network requests: repeat views in the same session should use local copies. Reload or reconnect to check refresh; disconnect to check previously cached media. Scroll the Timeline, open several posts, and confirm each return restores the same position. Upload multiple images and a video, verify filename/percentage/progress feedback and disabled publish/select controls, and test an upload failure. Cache persistence depends on the host supporting Cache Storage; these automated tests do not substitute for native UI acceptance.
 
@@ -154,15 +154,26 @@ Check that an account with enabled two-factor authentication can reset its passw
 
 ## 2.6.8 Android interface acceptance
 
-- Open Profile and confirm the footer reads `PaperPhonePlus v2.7.0`. Complete mutual verification and confirm the green Lucide check appears on the contact profile. Open a signed group message and confirm its signature indicator.
+- Open Profile and confirm the footer reads `PaperPhonePlus v2.7.3`. Complete mutual verification and confirm the green Lucide check appears on the contact profile. Open a signed group message and confirm its signature indicator.
 - Open the chat emoji panel. Confirm the toolbar and category tabs use Lucide icons. Select and send an emoji, confirm it appears in Recent, then open the sticker tab and send a sticker.
 - Check that the call speed control, QR scanner, language picker, and proxy controls display Lucide icons.
 
-## 2.7.0 federated timeline and admin acceptance
+## Federated timeline and admin acceptance
 
-- Deploy two test instances with public HTTPS. Enable publishing on the source and enable its domain in the reader’s admin dashboard. Verify both the default file list and a dashboard override that disables a file-configured source.
-- Publish local, public named, and public anonymous posts on the source. In the reader, use **Add another federated timeline** with the source address. Check that the named post shows `username@domain`, the anonymous post shows no author, and the local post is absent. Open post details and verify media and read-only controls. Load another page, delete a public post at the source, and reopen the tab to verify the updated feed.
+- Deploy two test instances with public HTTPS. Enable publishing on the source and enable its domain in the reader’s admin dashboard. Confirm the source appears automatically, then disable it in the dashboard and reload the client to check it disappears.
+- Publish local, public named, and public anonymous posts on the source. In the reader, select the source’s timeline tab. Check that the named post shows `username@domain`, the anonymous post shows no author, and the local post is absent. Open post details and verify media and read-only controls. Load another page, delete a public post at the source, and reopen the tab to verify the updated feed.
 - In the admin dashboard, check registration dates, group totals, group names and member counts. With an isolated database, seed an accepted friendship with a missing reciprocal row and confirm it survives a restart in that state. Try both the single-user and all-user repair controls, including repeated runs. Verify pending and blocked relationships are preserved and ordinary user credentials cannot perform repair.
 - Switch the client and admin dashboard through Chinese, English, German, Spanish, French, Japanese, Korean and Russian. Check the timeline controls, source controls, directory labels and repair messages.
+
+## Cross-server encrypted group acceptance
+
+Use two HTTPS instances with their public domains configured and enabled in both admin dashboards.
+
+1. Invite a cross-server friend to an existing group and scan the group owner’s QR code with another remote account. Confirm both accounts see the same group and member list, with no history from before their admission.
+2. Send text, an image, video, voice message, and file in both directions. Confirm uploads contain ciphertext and that a recipient can open or save each attachment.
+3. Remove the remote account and confirm it loses access, stale Sender Key messages are rejected, and remaining members can post in the new epoch.
+4. Check local voice and video, then verify remote users cannot obtain a group call token. Seed a mixed roster of 2,000 members, publish all 2,000 key distributions for one sender, send a group message and verify admission of member 2,001 fails.
+
+The automated MySQL suite seeds 1,999 local members and one remote member. It checks a full 2,000-recipient Sender Key distribution, one stored group ciphertext, local WebSocket fan-out, remote history access, and rejection of member 2,001. Run `npm run test:attachments` from the repository root to check upload encryption, credential-free HTTPS fetch, and tamper rejection. Complete the two-instance checklist separately to validate the public HTTPS and Nginx deployment.
 
 See the [English guide](../README_EN.md) and [中文说明](../README.md). These client suites exercise cryptography with mocked transport and persistence.

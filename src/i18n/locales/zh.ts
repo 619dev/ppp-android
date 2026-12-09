@@ -89,6 +89,15 @@ export const zh: Record<string, string> = {
   'chat.group_unencrypted_warning': '群聊未加密，可以添加群机器人，请勿在群聊透露个人隐私信息',
 
   // Contacts
+  'contacts.remote_contacts': "跨服好友",
+  'contacts.remote_request_queued': "已排队发送好友申请。",
+  'contacts.remote_request_pending': "等待对方确认",
+  'contacts.remote_remove_confirm': "移除这位跨服联系人？",
+  'contacts.remote_chat': "聊天",
+  'chat.federated_text_only': "跨服私聊支持端到端加密文字消息。",
+  'chat.federated_unavailable': "跨服消息暂不可用。",
+  'chat.federated_safety_number': "安全号码",
+  'contacts.federated_search_help': "输入本服用户名，或用 bob1@example.com 查询管理员已启用的服务器。",
   'contacts.title': '联系人',
   'contacts.friends': '好友',
   'contacts.groups': '群组',
@@ -112,6 +121,19 @@ export const zh: Record<string, string> = {
   'contacts.scan_qr': '扫一扫',
 
   // Groups
+  'group.federated_invite_explanation': "群归属服务器确认后，外服成员会进入原群聊。语音和视频通话仍限本服。",
+  'group.federated_qr_confirm': "加入由 {host} 托管的群聊？",
+  'group.federated_member_remove_confirm': "移除这位跨服群成员？",
+  'group.federated_qr_failed': "无法加入跨服群聊。请确认二维码有效，且管理员已启用该服务器。",
+  'chat.group_attachment_limit': "群附件每个文件最多 64 MiB。",
+  'group.federated_qr_queued': "已提交跨服入群请求。通过后，群聊会出现在群聊列表。",
+  'chat.open_encrypted_attachment': "打开加密附件",
+  'group.federated_invites': "跨服群聊邀请",
+  'group.federated_invite_friend': "选择跨服好友",
+  'group.federated_invite_send': "发送邀请",
+  'group.federated_invite_cancel': "撤销邀请",
+  'group.federated_invite_cancel_confirm': "撤销这条跨服邀请？",
+  'group.federated_invite_accepted': "已接受",
   'group.create': '创建群组',
   'group.name': '群组名称',
   'group.name_hint': '请输入群组名称',
@@ -188,9 +210,7 @@ export const zh: Record<string, string> = {
   'moments.publish_failed': '发布失败',
 
   // Timeline
-  'timeline.add_federated': "添加其他跨服时间线",
   'timeline.local_timeline': "本服时间线",
-  'timeline.server_address': "服务器地址",
   'timeline.federation_unavailable': "时间线不可用，或管理员尚未启用此服务器。",
   'timeline.federate_post': "公开到跨服时间线",
   'timeline.load_more': "加载更多",
@@ -266,6 +286,8 @@ export const zh: Record<string, string> = {
   'pwa.install_step3': '3. 点击右上角的「添加」即可',
 
   // Call
+  'call.local_group_only': "群语音和视频通话仅限本服成员。",
+  'call.local_friends_only': "语音和视频通话仅限本服好友。",
   'call.incoming': '来电',
   'call.outgoing': '呼叫中...',
   'call.connected': '通话中',

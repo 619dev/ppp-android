@@ -4,6 +4,18 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.3 — 2026-12-09
+
+- Synced shared frontend `131b20d` for cross-server friends, encrypted private text, group invitations and QR admission, and automatic timeline sources managed by administrators.
+- Encrypts group attachments before upload. Voice and video calls are local to each server. Deploy with upstream MySQL migration fix `b436003`.
+- Updated Android, npm metadata and profile footer to `2.7.3` (`versionCode 27003`).
+
+- 同步公共前端 `131b20d`，支持跨服好友、加密文字私聊、跨服群邀请和扫码入群，并自动显示管理员启用的跨服时间线来源。
+- 群附件在上传前加密，音视频通话限本服。服务端部署应包含 MySQL 迁移修复 `b436003`。
+- Android、包元数据及个人信息页底部统一更新为 `2.7.3`（`versionCode 27003`）。
+
+---
+
 ## 2.7.0 — 2026-12-08
 
 - Synced shared frontend `d12cc71`, adding read-only federated timeline tabs and per-post public sharing. Federation requires an upstream 2.7.0 server with administrator-enabled sources.

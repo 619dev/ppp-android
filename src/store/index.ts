@@ -172,6 +172,8 @@ export interface Group {
   muted?: boolean
   encrypted?: boolean
   members?: GroupMember[]
+  host_domain?: string
+  self_id?: string
 }
 
 export interface GroupMember {
