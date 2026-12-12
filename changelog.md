@@ -4,6 +4,16 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.6 — 2026-12-12
+
+- Synced shared frontend `e924d32`, upgrading the LiveKit client to 2.26.3 for direct and group voice and video calls.
+- Updated Android, npm metadata and the profile footer to `2.7.6` (`versionCode 27006`).
+
+- 同步公共前端 `e924d32`，将私聊和群组音视频通话使用的 LiveKit 客户端升级至 2.26.3。
+- Android、包元数据及个人信息页底部统一更新为 `2.7.6`（`versionCode 27006`）。
+
+---
+
 ## 2.7.3 — 2026-12-09
 
 - Synced shared frontend `131b20d` for cross-server friends, encrypted private text, group invitations and QR admission, and automatic timeline sources managed by administrators.
