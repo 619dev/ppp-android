@@ -97,6 +97,7 @@ export const de: Record<string, string> = {
 
   'timeline.local_timeline': "Lokale Chronik",
   'timeline.federation_unavailable': "Chronik nicht verfügbar oder Server deaktiviert.",
+  'video.no_usable_cover': "Es wurde kein geeignetes Bild gefunden. Das Video wird ohne Vorschaubild veröffentlicht.",
   'timeline.federate_post': "In föderierten Chroniken veröffentlichen",
   'timeline.load_more': "Mehr laden",
   'timeline.refresh': 'Aktualisieren',
@@ -195,6 +196,9 @@ export const de: Record<string, string> = {
   "chat.crypto_downgraded": "Post-Quanten-Schutz nicht verfügbar (herabgestuft)",
   "chat.presentation_title": "Textdarstellung und Zusatzverschlüsselung",
   'profile.message_privacy': 'Nachrichtenschutz',
+  'profile.presentation_unlock_reminder': "Die Textdarstellung ist gesperrt. Gib hier das Passwort für die Textdarstellung ein, um sie zu entsperren.",
+  'profile.presentation_reminder_close': "Hinweis schließen",
+  'profile.presentation_reminder_opt_out': "Nicht erneut erinnern",
   'profile.message_privacy_desc': 'Dies ist eine zusätzliche Absicherung oberhalb der bestehenden Ende-zu-Ende-Verschlüsselung. Vor dem Senden wird der Inhalt mit dem Zusatzpasswort verschlüsselt und in die gewählte Textdarstellung umgewandelt; danach schützt ihn erneut die bestehende E2EE für private Chats oder die Sender-Key-Verschlüsselung für Gruppen. Das Zusatzpasswort wird weder hochgeladen noch synchronisiert. Beide Teilnehmer eines privaten Chats bzw. alle Gruppenmitglieder müssen dasselbe Passwort festlegen. Bei abweichendem Passwort werden Nachrichten weiterhin normal übertragen, aber nur der formatierte Geheimtext ist sichtbar und der Originaltext bleibt unlesbar.',
   'presentation.codec_buddha': 'Buddhistischer Text', 'presentation.codec_chinese': 'Zufälliges Chinesisch', 'presentation.codec_yijing': 'I-Ging-Symbole', 'presentation.codec_hangul': 'Hangul',
   'presentation.codec_egyptian': 'Ägyptische Hieroglyphen', 'presentation.codec_cuneiform': 'Keilschrift', 'presentation.codec_values': 'Grundwerte-Text', 'presentation.codec_alphanumeric': 'Buchstaben und Zahlen',

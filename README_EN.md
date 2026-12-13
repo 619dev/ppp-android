@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/Version-2.7.7-orange)](package.json)
+[![Version](https://img.shields.io/badge/Version-2.8.0-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 [![Google Play](https://img.shields.io/badge/Google%20Play-Download-green?logo=google-play)](https://play.google.com/store/apps/details?id=com.fm619.paperphoneplus)
@@ -43,13 +43,15 @@ PaperPhonePlus is a WeChat-style end-to-end encrypted instant messaging applicat
 
 The complete release history has moved to [changelog.md](changelog.md).
 
-Version 2.7.7 syncs shared frontend `baeb638`. Timeline navigation restores scroll position and reuses list and detail snapshots for five minutes, with manual refresh. Media persists across reconnects with an IndexedDB fallback. Unlock text appearance manually in Message privacy.
+Version 2.8.0 syncs shared frontend `3edcdcd`. Timeline and Moments skip black frames when choosing video covers and show a placeholder when no usable frame is available. Profile reminds users to unlock text appearance in Message privacy. When the server enables federation publishing, new timeline drafts default to federated visibility, which users can clear before publishing.
 
-### 2.7.7 Upgrade and Validation
+### 2.8.0 Upgrade and Validation
 
 Account deletion and password recovery require upstream server 2.6.7 or later. Back up MySQL before upgrading. Startup migrates MySQL and initializes inactivity tracking from existing activity. The first cleanup runs at startup, followed by hourly checks. Use the upgraded server to verify account deletion settings, password recovery and session revocation. On Android, check the profile footer, identity check mark, group signature status and emoji picker.
 
 Federation requires a compatible upstream server. Deploy with the MySQL group migration fix in `b436003`. Enable public publishing on the source and enable the source in the reader’s admin dashboard. After upgrading, administrators can repair existing friendships for one user or all users from the dashboard.
+
+Existing Timeline covers can be repaired through server maintenance. Upstream `2b58260` handles legacy upload URLs and removes black covers after their last reference is cleared.
 
 ```bash
 npm run test:security
@@ -64,7 +66,7 @@ npm run build
 
 ## 🔐 Extra-encrypted text appearance: design and security boundary
 
-This feature is **extra insurance on top of the existing end-to-end encryption (E2EE)**. It does not replace E2EE with a visual encoding, and it never bypasses or weakens the original encryption. In 2.7.7, signed private messages use X25519 key agreement, XSalsa20-Poly1305 encryption and Ed25519 signatures; groups use Sender Key encryption and Ed25519 signatures. Identity private keys and group Sender Keys remain protected by Android Keystore.
+This feature is **extra insurance on top of the existing end-to-end encryption (E2EE)**. It does not replace E2EE with a visual encoding, and it never bypasses or weakens the original encryption. In 2.8.0, signed private messages use X25519 key agreement, XSalsa20-Poly1305 encryption and Ed25519 signatures; groups use Sender Key encryption and Ed25519 signatures. Identity private keys and group Sender Keys remain protected by Android Keystore.
 
 When enabled, outgoing private messages use the following steps. New group messages use Sender Key encryption and Ed25519 signatures directly. Earlier group messages with text-appearance encryption can still be read with their original password.
 
@@ -116,7 +118,7 @@ ppp-android/
 - **State Management**: Zustand 5
 - **Native Bridge**: Capacitor 8 (Android)
 - **Crypto Library**: libsodium-wrappers-sumo (WebAssembly, Curve25519 / XSalsa20-Poly1305)
-- **Compatibility Crypto Dependency**: crystals-kyber-js remains available; the 2.7.7 signed path uses X25519. The current registration field `kem_pub` carries an Ed25519 signing public key, not a working post-quantum registration key.
+- **Compatibility Crypto Dependency**: crystals-kyber-js remains available; the 2.8.0 signed path uses X25519. The current registration field `kem_pub` carries an Ed25519 signing public key, not a working post-quantum registration key.
 - **Video Calls**: LiveKit SFU with client SDK 2.26.3 (direct and group calls)
 - **Push Notifications**: Firebase Cloud Messaging (FCM)
 - **UI Icons**: Lucide React
@@ -211,7 +213,7 @@ cd android
 
 Release signing uses `paperphone-release.keystore` with `KEYSTORE_PASSWORD` and `KEY_PASSWORD` supplied securely in the local environment. Do not commit credentials. Supply credentials matching the existing keystore before generating signed release artifacts; do not rely on fallback passwords.
 
-The application version is `2.7.7`, Google Play `versionCode` is `27007`, and the profile footer displays `PaperPhonePlus v2.7.7`. Release builds use R8 and restrict native libraries to `arm64-v8a`. Release outputs are `android/app/build/outputs/bundle/release/app-release.aab` and `android/app/build/outputs/apk/release/app-release.apk`. Use the AAB for Google Play and the signed APK for GitHub Releases.
+The application version is `2.8.0`, Google Play `versionCode` is `28000`, and the profile footer displays `PaperPhonePlus v2.8.0`. Release builds use R8 and restrict native libraries to `arm64-v8a`. Release outputs are `android/app/build/outputs/bundle/release/app-release.aab` and `android/app/build/outputs/apk/release/app-release.apk`. Use the AAB for Google Play and the signed APK for GitHub Releases.
 
 ---
 

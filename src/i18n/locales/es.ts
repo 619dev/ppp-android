@@ -97,6 +97,7 @@ export const es: Record<string, string> = {
 
   'timeline.local_timeline': "Cronología local",
   'timeline.federation_unavailable': "Cronología no disponible o servidor desactivado.",
+  'video.no_usable_cover': "No se encontró ningún fotograma utilizable. El vídeo se publicará sin portada.",
   'timeline.federate_post': "Publicar en cronologías federadas",
   'timeline.load_more': "Cargar más",
   'timeline.refresh': 'Actualizar',
@@ -195,6 +196,9 @@ export const es: Record<string, string> = {
   "chat.crypto_downgraded": "protección poscuántica no disponible (modo degradado)",
   "chat.presentation_title": "Aspecto del texto y cifrado adicional",
   'profile.message_privacy': 'Privacidad de los mensajes',
+  'profile.presentation_unlock_reminder': "La apariencia del texto está bloqueada. Introduce aquí su contraseña para desbloquearla.",
+  'profile.presentation_reminder_close': "Cerrar el aviso",
+  'profile.presentation_reminder_opt_out': "No volver a mostrar este aviso",
   'profile.message_privacy_desc': 'Es una protección adicional sobre el cifrado de extremo a extremo existente. Antes de enviar, el contenido se cifra con la contraseña adicional y se convierte al aspecto elegido; después vuelve a protegerse con el E2EE de los chats privados o las Sender Keys de los grupos. La contraseña adicional nunca se sube ni se sincroniza. Ambos participantes del chat privado, o todos los miembros del grupo, deben configurar la misma contraseña. Si es distinta, los mensajes siguen enviándose y recibiéndose, pero solo se ve el texto cifrado con el aspecto elegido y no puede leerse el original.',
   'presentation.codec_buddha': 'Texto budista', 'presentation.codec_chinese': 'Chino aleatorio', 'presentation.codec_yijing': 'Símbolos del I Ching', 'presentation.codec_hangul': 'Hangul',
   'presentation.codec_egyptian': 'Jeroglíficos egipcios', 'presentation.codec_cuneiform': 'Cuneiforme', 'presentation.codec_values': 'Texto de valores fundamentales', 'presentation.codec_alphanumeric': 'Letras y números',

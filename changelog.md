@@ -4,6 +4,18 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.0 — 2026-12-14
+
+- Synced shared frontend `3edcdcd`. Timeline and Moments choose non-black video covers and publish with a placeholder when no usable frame is found.
+- Profile highlights Message privacy when text appearance is locked. New timeline drafts default to federated visibility when the server enables federation publishing.
+- Updated Android and the Profile footer to `2.8.0` (`versionCode 28000`).
+
+- 同步公共前端 `3edcdcd`。时间线和朋友圈上传视频时跳过黑屏画面，找不到可用画面时使用占位图。
+- 文本外观锁定时，个人信息页会提示前往「消息隐私」解锁。服务端启用跨服发布时，新建时间线贴文默认勾选跨服公开。
+- Android 和个人信息页底部更新为 `2.8.0`（`versionCode 28000`）。
+
+---
+
 ## 2.7.7 (2026-12-13)
 
 - Restore the timeline position on screen and system back navigation. Reuse list and detail snapshots for five minutes and offer manual refresh.
