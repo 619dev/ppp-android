@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/版本-2.7.6-orange)](package.json)
+[![Version](https://img.shields.io/badge/版本-2.7.7-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 [![Google Play](https://img.shields.io/badge/Google%20Play-下载-green?logo=google-play)](https://play.google.com/store/apps/details?id=com.fm619.paperphoneplus)
@@ -43,9 +43,9 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-2.7.6 同步公共前端 `e924d32`，将私聊与群组音视频通话使用的 LiveKit 客户端升级至 2.26.3。
+2.7.7 同步公共前端 `baeb638`。时间线返回时恢复滚动位置，列表和详情缓存五分钟，支持手动刷新。媒体在重连后复用，支持 IndexedDB 回退。文本外观密码在「消息隐私」中手动解锁。
 
-### 2.7.6 升级与验证
+### 2.7.7 升级与验证
 
 账号删除和密码找回需要上游 2.6.7 或更高版本的服务端，请在升级前备份 MySQL。服务启动时会迁移 MySQL，并根据已有活动记录补齐未登录计时。首次清理在启动时执行，此后每小时检查一次。使用升级后的服务端验证删除设置、密码找回以及会话撤销。在 Android 上核对个人信息页版本、身份验证对勾、群消息签名状态及表情面板。
 
@@ -55,6 +55,7 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 npm run test:security
 npm run test:attachments
 npm run test:media-cache
+npm run test:timeline
 npm run test:i18n
 npm run build
 ```
@@ -63,7 +64,7 @@ npm run build
 
 ## 🔐 额外加密文本外观：工作原理与安全边界
 
-这项功能是**建立在原有端到端加密（E2EE）之上的额外保险**，不是用文本外观代替 E2EE，也不会绕过或降低原有加密。2.7.6 私聊签名消息使用 X25519 密钥协商、XSalsa20-Poly1305 加密及 Ed25519 签名；群聊使用 Sender Key 加密及 Ed25519 签名。身份私钥和群聊 Sender Key 继续由 Android Keystore 保护。
+这项功能是**建立在原有端到端加密（E2EE）之上的额外保险**，不是用文本外观代替 E2EE，也不会绕过或降低原有加密。2.7.7 私聊签名消息使用 X25519 密钥协商、XSalsa20-Poly1305 加密及 Ed25519 签名；群聊使用 Sender Key 加密及 Ed25519 签名。身份私钥和群聊 Sender Key 继续由 Android Keystore 保护。
 
 启用后，发送的私聊消息按以下顺序处理。新群消息直接使用 Sender Key 加密和 Ed25519 签名。旧群消息如使用了文本外观加密，仍可用原密码读取。
 
@@ -74,7 +75,7 @@ npm run build
 
 额外密码不会上传、自动同步或由服务器分发。私聊双方必须设置相同密码。文本外观不需要一致：每条消息都会携带自己的外观类型标记，接收端会自动识别并还原发送方选择的外观。例如一方发送“与佛论禅”、另一方发送“韩文”，只要额外密码相同，双方都能正常解密；每个人的外观设置只决定自己发出的密文样式。密码缺失、仍处于锁定状态或密码不一致时，消息依然能够正常发送、接收并完成原有 E2EE 解密，但应用只能显示文本外观密文，无法显示原文。
 
-应用不会持久保存额外密码：解锁后密码只保留在当前运行内存中，本地仅保存随机盐和用于验证密码是否正确的 AES-GCM 验证数据。用户可以立即锁定，也可在应用离开前台 5、15、30 或 60 分钟后自动锁定。重新登录并恢复账户安全状态后，如果该功能已启用但仍处于锁定状态，应用会提示输入文本外观加密密码；用户也可以取消并继续仅查看外观密文。此额外层用于在原有 E2EE 之外增加一个独立的共享秘密；它不能替代强密码、设备锁、系统安全存储，也不能在设备已被完全控制且密码仍驻留内存时提供绝对保护。
+应用不会持久保存额外密码：解锁后密码只保留在当前运行内存中，本地仅保存随机盐和用于验证密码是否正确的 AES-GCM 验证数据。用户可以立即锁定，也可在应用离开前台 5、15、30 或 60 分钟后自动锁定。如果功能处于锁定状态，请在个人信息的「消息隐私」页面手动解锁。此额外层用于在原有 E2EE 之外增加一个独立的共享秘密；它不能替代强密码、设备锁、系统安全存储，也不能在设备已被完全控制且密码仍驻留内存时提供绝对保护。
 
 ## 🏗️ 技术架构
 
@@ -115,7 +116,7 @@ ppp-android/
 - **状态管理**：Zustand 5
 - **原生桥接**：Capacitor 8（Android）
 - **加密库**：libsodium-wrappers-sumo（WebAssembly，Curve25519 / XSalsa20-Poly1305）
-- **兼容加密依赖**：保留 crystals-kyber-js；2.7.6 签名消息路径使用 X25519，当前注册接口的 `kem_pub` 实际承载 Ed25519 签名公钥，不代表已启用抗量子密钥注册。
+- **兼容加密依赖**：保留 crystals-kyber-js；2.7.7 签名消息路径使用 X25519，当前注册接口的 `kem_pub` 实际承载 Ed25519 签名公钥，不代表已启用抗量子密钥注册。
 - **视频通话**：LiveKit SFU，客户端 SDK 2.26.3（私聊与群组会议）
 - **推送通知**：Firebase Cloud Messaging (FCM)
 - **UI 图标**：Lucide React
@@ -210,7 +211,7 @@ cd android
 
 发布签名使用 `paperphone-release.keystore`，密码由 `KEYSTORE_PASSWORD` 和 `KEY_PASSWORD` 环境变量提供；请在本机安全设置，勿将凭据提交到仓库。生成正式发布包前必须提供与现有密钥库匹配的正确凭据，勿依赖回退密码。
 
-应用版本为 `2.7.6`，Google Play `versionCode` 为 `27006`；个人信息页面底部显示 `PaperPhonePlus v2.7.6`。正式构建启用 R8，原生库仅允许 `arm64-v8a`。AAB 位于 `android/app/build/outputs/bundle/release/app-release.aab`，APK 位于 `android/app/build/outputs/apk/release/app-release.apk`。Google Play 使用 AAB，GitHub Releases 提供签名 APK。
+应用版本为 `2.7.7`，Google Play `versionCode` 为 `27007`；个人信息页面底部显示 `PaperPhonePlus v2.7.7`。正式构建启用 R8，原生库仅允许 `arm64-v8a`。AAB 位于 `android/app/build/outputs/bundle/release/app-release.aab`，APK 位于 `android/app/build/outputs/apk/release/app-release.apk`。Google Play 使用 AAB，GitHub Releases 提供签名 APK。
 
 ---
 

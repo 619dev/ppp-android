@@ -138,9 +138,13 @@ Use two compatible native clients to verify password setup/unlock, both directio
 
 On upstream 2.7.0 or later, repair a one-sided accepted friendship from the server admin dashboard. On two Android clients, send and accept an invitation, remove the friendship from a user profile, and check that both contact lists and pending requests refresh. Repeat with one client offline and check the refreshed friend list after reconnecting.
 
-The application and profile footer version is `2.7.6` (`versionCode 27006`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. New group attachments are encrypted before upload. Existing attachments retain their original format, and upgrading cannot recover previously lost keys.
+The application and profile footer version is `2.7.7` (`versionCode 27007`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. New group attachments are encrypted before upload. Existing attachments retain their original format, and upgrading cannot recover previously lost keys.
 
-On native clients, reopen user/group avatars, Moments, Timeline and private/group attachments and inspect network requests: repeat views in the same session should use local copies. Reload or reconnect to check refresh; disconnect to check previously cached media. Scroll the Timeline, open several posts, and confirm each return restores the same position. Upload multiple images and a video, verify filename/percentage/progress feedback and disabled publish/select controls, and test an upload failure. Cache persistence depends on the host supporting Cache Storage; these automated tests do not substitute for native UI acceptance.
+## 2.6.6 media cache and Timeline acceptance
+
+The media cache suite checks persistent cache hits, concurrent download deduplication, cache reuse after reconnect, offline reads, account isolation and unavailable storage. Attachment tests retain authenticated download and token-refresh coverage.
+
+On native clients, reopen user/group avatars, Moments, Timeline and private/group attachments and inspect network requests: repeat views in the same session should use local copies. Reload or reconnect to check cache reuse; disconnect to check previously cached media. Scroll the Timeline, open several posts, and confirm each return restores the same position. Upload multiple images and a video, verify filename/percentage/progress feedback and disabled publish/select controls, and test an upload failure. Cache persistence depends on the host supporting Cache Storage or IndexedDB; these automated tests do not substitute for native UI acceptance.
 
 ## 2.6.7 account deletion acceptance
 
@@ -154,7 +158,7 @@ Check that an account with enabled two-factor authentication can reset its passw
 
 ## 2.6.8 Android interface acceptance
 
-- Open Profile and confirm the footer reads `PaperPhonePlus v2.7.6`. Complete mutual verification and confirm the green Lucide check appears on the contact profile. Open a signed group message and confirm its signature indicator.
+- Open Profile and confirm the footer reads `PaperPhonePlus v2.7.7`. Complete mutual verification and confirm the green Lucide check appears on the contact profile. Open a signed group message and confirm its signature indicator.
 - Open the chat emoji panel. Confirm the toolbar and category tabs use Lucide icons. Select and send an emoji, confirm it appears in Recent, then open the sticker tab and send a sticker.
 - Check that the call speed control, QR scanner, language picker, and proxy controls display Lucide icons.
 
@@ -179,5 +183,11 @@ The automated MySQL suite seeds 1,999 local members and one remote member. It ch
 ## 2.7.6 Android call acceptance
 
 On two Android devices connected to the same server, place a direct voice call and a video call, then join a group meeting. Verify microphone and camera permissions, remote audio and video, mute and camera toggles, reconnection after a brief network interruption, and leaving the call.
+
+## 2.7.7 timeline and unlock checks
+
+From the repository root, run `npm run test:media-cache` and `npm run test:timeline`. The timeline test uses a temporary Chrome profile and loopback server. Set `CHROME_BIN` to the Chrome executable outside the default macOS installation. It checks a 60-post fixture, both back actions, scroll restoration at 1320 px, request counts, IndexedDB fallback and clearing.
+
+On Android, verify the profile footer shows `PaperPhonePlus v2.7.7`. Open local and federated posts repeatedly, return during a video download, reconnect, and check for white screens or repeated downloads. Test manual refresh and reopening after five minutes. With text appearance enabled, restart the app, confirm no password dialog appears, unlock in Message privacy and verify the configured background lock still applies.
 
 See the [English guide](../README_EN.md) and [中文说明](../README.md). These client suites exercise cryptography with mocked transport and persistence.
