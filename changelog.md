@@ -4,6 +4,18 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.3 — 2026-12-15
+
+- Synced shared frontend `77fe11f` for federated friend profiles, local-only remarks, signed identity verification and shared safety numbers.
+- Unified federated private chats with the standard chat UI and added encrypted media, replies, receipts and typing indicators.
+- Android and the profile footer report `2.8.3` (`versionCode 28003`).
+
+- 同步公共前端 `77fe11f`，增加跨服好友资料、本服私有备注、签名身份验证和安全号码。
+- 跨服私聊复用标准聊天界面，支持加密媒体、引用、已读回执和输入提示。
+- Android 和个人信息页底部更新为 `2.8.3`（`versionCode 28003`）。
+
+---
+
 ## 2.8.0 — 2026-12-14
 
 - Synced shared frontend `3edcdcd`. Timeline and Moments choose non-black video covers and publish with a placeholder when no usable frame is found.

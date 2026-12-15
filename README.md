@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/版本-2.8.0-orange)](package.json)
+[![Version](https://img.shields.io/badge/版本-2.8.3-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 [![Google Play](https://img.shields.io/badge/Google%20Play-下载-green?logo=google-play)](https://play.google.com/store/apps/details?id=com.fm619.paperphoneplus)
@@ -43,9 +43,9 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 
 完整版本更新记录已迁移至 [changelog.md](changelog.md)。
 
-2.8.0 同步公共前端 `3edcdcd`。时间线和朋友圈上传视频时跳过黑屏画面，找不到可用画面时使用占位图。文本外观锁定时，个人信息页会提示前往「消息隐私」解锁。服务端启用跨服发布时，新建时间线贴文默认勾选跨服公开，发布前可取消勾选。
+2.8.3 同步公共前端 `77fe11f`。跨服好友资料可从联系人或聊天标题打开，支持本服私有备注、签名身份验证和安全号码。跨服私聊复用标准聊天界面，支持加密附件、贴纸、语音、引用、已读回执和输入提示。跨服聊天功能需要两端同步升级服务端与客户端。
 
-### 2.8.0 升级与验证
+### 2.8.3 升级与验证
 
 账号删除和密码找回需要上游 2.6.7 或更高版本的服务端，请在升级前备份 MySQL。服务启动时会迁移 MySQL，并根据已有活动记录补齐未登录计时。首次清理在启动时执行，此后每小时检查一次。使用升级后的服务端验证删除设置、密码找回以及会话撤销。在 Android 上核对个人信息页版本、身份验证对勾、群消息签名状态及表情面板。
 
@@ -57,6 +57,7 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 npm run test:security
 npm run test:attachments
 npm run test:media-cache
+npm run test:federated-chat
 npm run test:timeline
 npm run test:i18n
 npm run build
@@ -66,7 +67,7 @@ npm run build
 
 ## 🔐 额外加密文本外观：工作原理与安全边界
 
-这项功能是**建立在原有端到端加密（E2EE）之上的额外保险**，不是用文本外观代替 E2EE，也不会绕过或降低原有加密。2.8.0 私聊签名消息使用 X25519 密钥协商、XSalsa20-Poly1305 加密及 Ed25519 签名；群聊使用 Sender Key 加密及 Ed25519 签名。身份私钥和群聊 Sender Key 继续由 Android Keystore 保护。
+这项功能是**建立在原有端到端加密（E2EE）之上的额外保险**，不是用文本外观代替 E2EE，也不会绕过或降低原有加密。2.8.3 私聊签名消息使用 X25519 密钥协商、XSalsa20-Poly1305 加密及 Ed25519 签名；群聊使用 Sender Key 加密及 Ed25519 签名。身份私钥和群聊 Sender Key 继续由 Android Keystore 保护。
 
 启用后，发送的私聊消息按以下顺序处理。新群消息直接使用 Sender Key 加密和 Ed25519 签名。旧群消息如使用了文本外观加密，仍可用原密码读取。
 
@@ -118,7 +119,7 @@ ppp-android/
 - **状态管理**：Zustand 5
 - **原生桥接**：Capacitor 8（Android）
 - **加密库**：libsodium-wrappers-sumo（WebAssembly，Curve25519 / XSalsa20-Poly1305）
-- **兼容加密依赖**：保留 crystals-kyber-js；2.8.0 签名消息路径使用 X25519，当前注册接口的 `kem_pub` 实际承载 Ed25519 签名公钥，不代表已启用抗量子密钥注册。
+- **兼容加密依赖**：保留 crystals-kyber-js；2.8.3 签名消息路径使用 X25519，当前注册接口的 `kem_pub` 实际承载 Ed25519 签名公钥，不代表已启用抗量子密钥注册。
 - **视频通话**：LiveKit SFU，客户端 SDK 2.26.3（私聊与群组会议）
 - **推送通知**：Firebase Cloud Messaging (FCM)
 - **UI 图标**：Lucide React
@@ -213,7 +214,7 @@ cd android
 
 发布签名使用 `paperphone-release.keystore`，密码由 `KEYSTORE_PASSWORD` 和 `KEY_PASSWORD` 环境变量提供；请在本机安全设置，勿将凭据提交到仓库。生成正式发布包前必须提供与现有密钥库匹配的正确凭据，勿依赖回退密码。
 
-应用版本为 `2.8.0`，Google Play `versionCode` 为 `28000`；个人信息页面底部显示 `PaperPhonePlus v2.8.0`。正式构建启用 R8，原生库仅允许 `arm64-v8a`。AAB 位于 `android/app/build/outputs/bundle/release/app-release.aab`，APK 位于 `android/app/build/outputs/apk/release/app-release.apk`。Google Play 使用 AAB，GitHub Releases 提供签名 APK。
+应用版本为 `2.8.3`，Google Play `versionCode` 为 `28003`；个人信息页面底部显示 `PaperPhonePlus v2.8.3`。正式构建启用 R8，原生库仅允许 `arm64-v8a`。AAB 位于 `android/app/build/outputs/bundle/release/app-release.aab`，APK 位于 `android/app/build/outputs/apk/release/app-release.apk`。Google Play 使用 AAB，GitHub Releases 提供签名 APK。
 
 ---
 
