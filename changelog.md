@@ -4,6 +4,18 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.4 — 2026-12-17
+
+- Synced shared frontend `fae4b11`. Direct voice and video calls and meetings require LiveKit end-to-end media encryption. Sender keys rotate as participants change.
+- Bundle the LiveKit E2EE worker and add localized encryption status and failure messages. Upgrade the server and call participants together.
+- Updated Android and the profile footer to `2.8.4` (`versionCode 28004`).
+
+- 同步公共前端 `fae4b11`，本服语音、视频通话和群会议强制启用 LiveKit 端到端媒体加密。参与者变化时轮换发送密钥。
+- 随包提供 LiveKit E2EE Worker，并添加多语言加密状态和失败提示。通话需要同步升级服务端和参与者客户端。
+- Android 和个人信息页底部更新为 `2.8.4`（`versionCode 28004`）。
+
+---
+
 ## 2.8.3 — 2026-12-15
 
 - Synced shared frontend `77fe11f` for federated friend profiles, local-only remarks, signed identity verification and shared safety numbers.
