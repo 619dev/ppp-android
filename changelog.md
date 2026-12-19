@@ -4,6 +4,18 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.5
+
+- Synced shared frontend `e77042e`. Accounts reset by an administrator can enroll fresh identity keys at authenticated sign-in.
+- Android uses Keystore-backed storage for staged identity keys and clears the account’s saved group sender keys on enrollment.
+- Updated Android and the profile footer to `2.8.5` (`versionCode 28005`).
+
+- 同步公共前端 `e77042e`，管理员重置账号身份后，用户可在通过登录验证时注册新密钥。
+- Android 使用 Keystore 保护的原生存储暂存待注册密钥，并在注册时清理该账号保存的群发送密钥。
+- Android 和个人信息页底部更新为 `2.8.5`（`versionCode 28005`）。
+
+---
+
 ## 2.8.4 — 2026-12-17
 
 - Synced shared frontend `fae4b11`. Direct voice and video calls and meetings require LiveKit end-to-end media encryption. Sender keys rotate as participants change.
